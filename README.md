@@ -1,84 +1,85 @@
-# My own configuration of **Neovim**, **Tmux** and **Alacritty** (***dotfiles***)
+# My configuration of **Neovim**, **Tmux**, **Fastfetch** and **Alacritty** (**dotfiles**)
 
-This is my personal configuration of **Neovim**, **Tmux** and **Alacrity**. I already had a repository of my Neovim configuration but I don't included the other config files and It was so frustrating for me copy and paste in a USB the files; so I decided to make an a new repository with all my stuff and here we are! Organized and in their own section 
+This is my personal configuration of **Neovim**, **Tmux**, **Fastfetch** and **Alacrity**. I already had a repository of my *Neovim* configuration but I didn't include the other config files and is so frustrating to me copy and paste in a USB all the files or 
+something like that. So I decided to make a (new) repository with all my dotfiles, and here we are! All organized and in their own section. Only you need a `stow` command nothing more nothing less.
 
-## Before you start
-> [!WARNING]
-> Before you use this config files, It is a good practice to do a backup for your own config in case you wanna go back to them. Once you did a backup file now you can use this dotfiles.
+---
 
-### Let's begin
+> [!CAUTION]
+> Before you use this config files, it's a good practice to do a backup for your own config in case you wanna go back to them. Once you did a backup file now you can use this dotfiles.
 
-Now you need to install `Neovim`, `Alacritty`, `Tmux`, `Fastfetch` and `stow`
+First you need to install `Neovim`, `Alacritty`, `Tmux`, `Fastfetch` and `stow`.
 
-For Debian distros:
+For **Debian**:
+```bash
+sudo apt-get install neovim alacritty tmux stow fastfetch
 ```
-sudo apt install neovim alacritty tmux stow fastfetch
-```
-For Fedora:
-```
+
+For **Fedora**:
+```bash
 sudo dnf install neovim alacritty tmux stow fastfetch
 ```
-Just install it with the package manager of your distro. Once you already install all the dependencies clone the repository with `git clone` and go inside the repo:
-```
+
+> Just install all the packages with the packet manager of your distro. \
+> Once you already install all the dependencies clone the repository with `git clone` and go inside the repo.
+
+```bash
 cd dotfiles
 ```
-After that you can use the `stow` command:
-```
+
+Using the `stow` command:
+```bash
 stow nvim
 stow alacritty
 stow tmux
 stow ff
 ```
-Or if you had a existing configuration:
-```
-stow --adopt nvim
-stow --adopt alacritty
-stow --adopt tmux
-stow --adopt ff
-```
-> [!NOTE]
-> The last commands will move your existing config files to the **dotfiles** carpet
-This will make a *symbolic link* (**Symlink**). Maybe you should checkout in the `~/.config/` path, you can check it with:
-```
-ls -la ~/.config/nvim
-ls -la ~/.config/tmux
-ls -la ~/.config/alacritty
-ls -la ~/.config/fastfetch
-```
-### "I don't wanna your config files, they suck! How I can go back to my previous configuration?"
+
+> [!TIP]
+> For a better practice you can use: `stow -d ~/dotfiles <package>` to avoiding any issue.
+
+## "I don't wanna your config files, they suck! How I can go back to my previous configuration?"
+
 If you wanna go back to your previous configuration you can use:
-```
+```bash
 git restore .
 ```
-For restoring the ***all*** configuration files. But if you only wanna restore one of them you can use:
-```
+
+For restoring the *all* configuration files. But if you only wanna restore one of them you can use:
+```bash
 git restore nvim
 ```
+
 And you have it! You restore your last config.
 
-## Update the configuration
-If I made some changes in the files, for update the configuration you neet to do the next steps.
+## Updating the configuration
+
+If I made some changes in the files, for update the configuration you need to do the next steps.
+
 - Go to the repo:
-```
+```bash
 cd ~/dotfiles
 ```
+
 - `pull` the changes:
-```
+```bash
 git pull
 ```
-- Upgrade the *symbolic links*:
-```
+
+- Upgrade the *symlinks*:
+```bash
 stow -R nvim alacritty tmux ff
 ```
-Now you have the most fresh updates for the configs.
+
+Now you have the most recient updates.
 
 > [!IMPORTANT]
-> If you made some local changes, first `stash` the changes before you `pull` the repository. This will avoid conflicts with Git.
+> If you did some local changes, first use the `stash` command to *stash* the changes before you `pull` the repository. This will avoid any conflicts with Git.
 
-# Important Considerations
+### Important Considerations
 1. Install [`tpm` (*Tmux Plugin Manager*)](https://github.com/tmux-plugins/tpm).
-   - Once you installed the `tpm` use the command `<prefix> + I` for install all the plugins.
-2. For the **Neovim** plugins go to `plugins.lua` with Neovim and set the source file in command mode with `:so` or `:source %` and then use `:PackerInstall`.
-3. Like the first point, you need to clone the [themes repository](https://github.com/alacritty/alacritty-theme) and follow the instructions. 
-4. The scripts are for `bash` shell not for `zsh`. Just have to make some changes to the script for avoid some issues at the execution of the script.
-5. For the `.bashrc` you need to install [Starship](https://github.com/starship/starship) framework prompt. See the documentation for your distro.
+   - Once you installed the `tpm` use `<prefix> + I` for install all the plugins.
+2. Now **Neovim** uses Lazy.nvim as plugin manager, only type the command `:Lazy` and install all the plugins.
+3. Like the first step, you need to clone the [themes repository](https://github.com/alacritty/alacritty-theme) and follow the instructions. 
+4. The scripts are for `bash` shell not for `zsh`. Just have to make some changes to the script for avoid some issues at the execution of the script (like changing the packet manager of your distro).
+5. For the `.bashrc` you need to install [Starship](https://github.com/starship/starship) framework prompt. (See the documentation for your distro).
