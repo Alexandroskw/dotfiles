@@ -21,6 +21,7 @@ require("lazy").setup({
         -- import your plugins
         { import = "plugins" },
         { import = "plugins.lsp" },
+        { import = "plugins.treesitter" },
     },
     -- Configure any other settings here. See the documentation for more details.
     -- colorscheme that will be used when installing plugins.

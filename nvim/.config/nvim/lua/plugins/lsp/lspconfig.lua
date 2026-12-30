@@ -30,7 +30,7 @@ return {
                 group = vim.api.nvim_create_augroup("UserLspConfig", {}),
                 callback = function(event)
                     local opts = { buffer = event.buf, silent = true }
-                    vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Show the documentation" })
+                    vim.keymap.set("n", "<leader>k", vim.lsp.buf.hover, { desc = "Show the documentation" })
                     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts, { desc = "Go to definition" })
                     vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts, { desc = "Go to declaration" })
                     vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts, { desc = "Go to implementation" })

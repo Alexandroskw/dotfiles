@@ -11,7 +11,7 @@ BOLD='\033[1m'
 NC='\033[0m' # No Color
 
 if [ "$EUID" -ne 0 ]; then
-    echo -e "${RED}Ejecuta como superusuario (sudo) este script${NC}"
+    echo -e "Ejecuta como ${RED}superusuario (sudo)${NC} este script"
     exit 1
 fi
 
@@ -20,8 +20,9 @@ if [ -z "${SUDO_USER:-}" ]; then
     exit 1
 fi
 
-# Configuración
-MAX_VERSIONS=3 # Número máximo de versiones a mantener
+## Configuración
+# Número máximo de versiones a mantener
+MAX_VERSIONS=3
 
 SUDO_USER_HOME=$(getent passwd "$SUDO_USER" | cut -d: -f6)
 DOWNLOAD_DIR="$SUDO_USER_HOME/Descargas"
@@ -42,7 +43,7 @@ log_message() {
     echo "$(date): $1" | tee -a "$LOG_FILE"
 }
 
-# Función para obtener la versión mayor.menor de una versión completa
+# Función para obtener la versión mayor-menor de una familia completa
 get_major_minor_version() {
     echo "$1" | grep -oP '^\d+\.\d+'
 }

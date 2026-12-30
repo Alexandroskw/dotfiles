@@ -1,44 +1,48 @@
 return {
-    'nvim-treesitter/nvim-treesitter',
-    event = { "BufReadPre", "BufNewFile" },
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
 
     config = function()
-        local status, treesitter = pcall(require, "nvim-treesitter.configs")
-        if not status then
-            return
-        end
+        local ts = require("nvim-treesitter")
 
-        -- configure treesitter
-        treesitter.setup({
-            -- enable syntax highlighting
-            highlight = {
-                enable = true,
-            },
-            -- enable indentation
-            indent = { enable = true },
-            -- ensure these language parsers are installed
-            ensure_installed = {
-                "rust",
-                "json",
-                "yaml",
-                "html",
-                "css",
-                "markdown",
-                "markdown_inline",
-                "bash",
-                "lua",
-                "vim",
-                "c",
-                "toml",
-            },
-            playgroung = {
-                enable = true,
-            },
-            -- auto install above language parsers
-            auto_install = true,
+        -- ensure these language parsers are installed
+        local ensure_installed = {
+            "rust",
+            "json",
+            "yaml",
+            "html",
+            "css",
+            "bash",
+            "lua",
+            "vim",
+            "c",
+            "cpp",
+            "toml"
+        }
 
-            additional_vim_regex_highlighting = false,
+        ts.install(ensure_installed)
+
+        -- enable syntax highlighting
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = { "<filetype>" },
+            callback = function (args)
+                local buf = args.buf
+                local ft = vim.bo[buf].filetype
+
+                local lang = vim.treesitter.language.get_lang(ft)
+                if not lang then
+                    return
+                end
+
+                local ok_add = pcall(vim.treesitter.language.add, lang)
+                if not ok_add then
+                    return
+                end
+
+                pcall(vim.treesitter.start(), buf, lang)
+            end,
         })
     end
 }

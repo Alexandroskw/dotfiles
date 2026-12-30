@@ -4,13 +4,12 @@ return {
     },
     {
         "mrcjkb/rustaceanvim",
-        version = '^6',
+        version = '^9',
         lazy = false,
 
         config = function ()
             vim.g.rustaceanvim = {
-                tools = {
-                }
+                tools = {}
             }
         end
     },

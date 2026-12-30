@@ -1,45 +1,45 @@
 return {
     {
-        'nvim-lualine/lualine.nvim',
-        dependencies = { 'nvim-tree/nvim-web-devicons' },
+        "nvim-lualine/lualine.nvim",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
         config = function()
             local lualine = require("lualine")
 
             local palette = {
-                nord9 = "#81a1c1",
-                nord10 = "#5e81ac",
-                nord11 = "#bf616a",
-                nord12 = "#d08770",
-                nord13 = "#ebcb8b",
-                grey1 = "#262626",
-                grey2 = "#444444",
-                grey3 = "#585858",
+                gray = "#928374";
+                blue = "#458588";
+                orange = "#d65d0e";
+                red = "#cc241d";
+                yellow = "#d79921";
+                bg = "#282828",
+                grey2 = "#3c3836",
+                grey3 = "#665c54",
             }
 
             local lualine_palette = {
                 normal = {
-                    a = { bg = palette.nord9, fg = palette.grey1, gui = "bold" },
+                    a = { bg = palette.gray, fg = palette.bg, gui = "bold" },
                     b = { bg = palette.grey2 },
-                    c = { bg = palette.grey1 },
-                    z = { bg = palette.nord9, fg = palette.grey1, gui = "bold" }
+                    c = { bg = palette.bg },
+                    z = { bg = palette.gray, fg = palette.bg, gui = "bold" }
                 },
                 insert = {
-                    a = { bg = palette.nord10, fg = palette.grey1, gui = "bold" },
+                    a = { bg = palette.blue, fg = palette.bg, gui = "bold" },
                     b = { bg = palette.grey2 },
-                    c = { bg = palette.grey3 },
-                    z = { bg = palette.nord10, fg = palette.grey1, gui = "bold" },
+                    c = { bg = palette.bg },
+                    z = { bg = palette.blue, fg = palette.bg, gui = "bold" },
                 },
                 visual = {
-                    a = { bg = palette.nord11, fg = palette.grey1, gui = "bold" },
-                    z = { bg = palette.nord11, fg = palette.grey1, gui = "bold" },
+                    a = { bg = palette.orange, fg = palette.bg, gui = "bold" },
+                    z = { bg = palette.orange, fg = palette.bg, gui = "bold" },
                 },
                 replace = {
-                    a = { bg = palette.nord13, fg = palette.grey1, gui = "bold" },
-                    z = { bg = palette.nord13, fg = palette.grey1, gui = "bold" },
+                    a = { bg = palette.red, fg = palette.bg, gui = "bold" },
+                    z = { bg = palette.red, fg = palette.bg, gui = "bold" },
                 },
                 command = {
-                    a = { bg = palette.nord12, fg = palette.grey1, gui = "bold" },
-                    z = { bg = palette.nord12, fg = palette.grey1, gui = "bold" },
+                    a = { bg = palette.yellow, fg = palette.bg, gui = "bold" },
+                    z = { bg = palette.yellow, fg = palette.bg, gui = "bold" },
                 },
             }
 

@@ -4,9 +4,15 @@ return {
     config = function()
         require("nightfox").setup({
             options = {
-                styles = {}
+                terminal_colors = true,
+                dim_inactive = true,
+                styles = {
+                    comments = "italic",
+                    keywords = "italic",
+                    functions = "bold",
+                },
             }
         })
-        vim.cmd("colorscheme duskfox")
-    end
+        vim.cmd("colorscheme nightfox")
+    end,
 }
